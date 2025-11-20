@@ -1,10 +1,13 @@
-import { Suspense } from 'react';
+import SettingsTabs from '@/features/settings/components/SettingsTabs';
 
 export default function MySettingsPage() {
   return (
-    <div className='p-4 space-y-6'>
-      <h1>설정 페이지</h1>
-      <Suspense fallback={<p>로딩 중...</p>}>설정</Suspense>
-    </div>
+    <>
+      <div>
+        <h6 className='text-2xl font-semibold'>계정 설정</h6>
+      </div>
+
+      <SettingsTabs />
+    </>
   );
 }

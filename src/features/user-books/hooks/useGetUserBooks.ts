@@ -7,7 +7,7 @@ export const useGetUserBooks = (status?: UserBookStatus | null) => {
   const userId = useAuthStore((state) => state.userId);
 
   return useQuery({
-    queryKey: ['user_books', userId, status],
+    queryKey: ['user-books', userId, status],
     queryFn: () => getUserBooks({ userId: userId!, status }),
     enabled: !!userId,
   });

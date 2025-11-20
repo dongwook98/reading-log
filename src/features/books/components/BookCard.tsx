@@ -1,37 +1,13 @@
 import { Link } from 'react-router';
 import type { AladinBookItem } from '../types/AladinBookApis';
-import Button from '@/components/Button';
-import { HeartIcon } from 'lucide-react';
-import { useAddUserBook } from '@/features/user-books/hooks/useAddUserBook';
-import { useAuthStore } from '@/features/auth/store/authStore';
-import { useUIStore } from '@/store/useUIStore';
+
+import AddUserBookButton from '@/features/user-books/components/AddUserBookButton';
 
 interface BookCardProps {
   book: AladinBookItem;
 }
 
 export default function BookCard({ book }: BookCardProps) {
-  const { userId, isAuthenticated } = useAuthStore();
-  const { mutate } = useAddUserBook();
-  const { showAlert } = useUIStore();
-
-  const handleAddToLibrary = (e: React.MouseEvent<HTMLButtonElement>) => {
-    e.preventDefault(); // Link 클릭 방지
-
-    if (!isAuthenticated || !userId) {
-      showAlert('로그인이 필요합니다.');
-      return;
-    }
-
-    mutate({
-      user_id: userId,
-      isbn13: book.isbn13,
-      title: book.title,
-      author: book.author,
-      cover: book.cover,
-      status: 'wish',
-    });
-  };
   return (
     <li className='relative hover:shadow-md transition'>
       <Link to={`/books/${book.isbn13}`}>
@@ -53,21 +29,13 @@ export default function BookCard({ book }: BookCardProps) {
             </h3>
             <p className='text-xs text-text mt-1'>{book.description}</p>
             <p className='text-xs text-text-muted mt-1'>
-              {book.customerReviewRank}점
-            </p>
-            <p className='text-xs text-text-muted mt-1'>
               ₩{book.priceStandard}
             </p>
             <p className='text-xs text-text-muted mt-1'>{book.pubDate}</p>
           </div>
 
           <div className='flex justify-center gap-2 mt-2'>
-            <Button>
-              <HeartIcon />
-            </Button>
-            <Button fullWidth onClick={handleAddToLibrary}>
-              서재에 담기
-            </Button>
+            <AddUserBookButton book={book} />
           </div>
         </div>
       </Link>

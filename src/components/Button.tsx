@@ -1,5 +1,4 @@
 import { cn } from '@/lib/utils';
-import { Slot } from '@radix-ui/react-slot';
 import { Loader2 } from 'lucide-react';
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 
@@ -17,7 +16,6 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
   size?: ButtonSize;
   className?: string;
-  asChild?: boolean;
   icon?: ReactNode;
   iconPosition?: IconPosition;
   loading?: boolean;
@@ -29,7 +27,6 @@ export default function Button({
   variant = 'primary',
   size = 'md',
   className,
-  asChild = false,
   icon,
   iconPosition = 'left',
   loading = false,
@@ -37,8 +34,6 @@ export default function Button({
   fullWidth = false,
   ...props
 }: ButtonProps) {
-  const Comp = asChild ? Slot : 'button';
-
   const base =
     'cursor-pointer inline-flex items-center justify-center rounded-md transition-colors disabled:opacity-50';
 
@@ -63,7 +58,7 @@ export default function Button({
   );
 
   return (
-    <Comp
+    <button
       className={cn(
         base,
         variants[variant],
@@ -81,6 +76,6 @@ export default function Button({
       {iconPosition === 'right' && showIcon && (
         <span className={cn('ml-2', !children && 'ml-0')}>{showIcon}</span>
       )}
-    </Comp>
+    </button>
   );
 }

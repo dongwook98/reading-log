@@ -21,7 +21,7 @@ export default function BooksSearchBar() {
   };
 
   return (
-    <div className='flex items-center tablet:min-w-[520px] gap-2 px-4 py-2 my-5 bg-white border border-border hover:border-accent-300 focus-within:outline-2 focus-within:outline-accent-400 rounded-4xl'>
+    <div className='flex items-center mx-auto tablet:max-w-[520px] gap-2 px-4 py-2 my-5 bg-white border border-border hover:border-accent-300 focus-within:outline-2 focus-within:outline-accent-400 rounded-4xl'>
       <LibraryBigIcon />
       <div className='w-full'>
         <Input

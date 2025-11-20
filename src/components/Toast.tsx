@@ -32,7 +32,7 @@ export default function Toast({
   });
 
   return createPortal(
-    <div className='fixed bottom-6 right-6 z-1100'>
+    <div className='fixed top-6 right-6 z-1100'>
       <div
         className={`text-white px-4 py-3 rounded-lg shadow-md transition-opacity ${colorClass}`}
       >

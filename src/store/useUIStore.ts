@@ -3,6 +3,7 @@ import { create } from 'zustand';
 type AlertState = {
   open: boolean;
   message: string;
+  highlight?: string; // 강조할 텍스트
 };
 
 type ConfirmState = {
@@ -21,7 +22,8 @@ type ModalType = 'signInOpen' | 'signUpOpen' | null;
 
 interface UIState {
   alert: AlertState;
-  showAlert: (message: string) => void;
+  showAlert: (message: string, highlight?: string) => void;
+
   confirm: ConfirmState;
   showConfirm: (message: string, onConfirm: () => void) => void;
 
@@ -36,8 +38,9 @@ interface UIState {
 }
 
 export const useUIStore = create<UIState>((set) => ({
-  alert: { open: false, message: '' },
-  showAlert: (message) => set({ alert: { open: true, message } }),
+  alert: { open: false, message: '', highlight: undefined },
+  showAlert: (message, highlight) =>
+    set({ alert: { open: true, message, highlight } }),
 
   confirm: { open: false, message: '' },
   showConfirm: (message, onConfirm) =>

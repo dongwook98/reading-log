@@ -71,7 +71,7 @@
   /* ------------------------------------------------------
      🖥 브레이크포인트
 ------------------------------------------------------ */
-  --breakpoint-*: initial;
+  --breakpoint-mobile: 20rem;
   --breakpoint-tablet: 40rem;
   --breakpoint-laptop: 64rem;
   --breakpoint-desktop: 80rem;

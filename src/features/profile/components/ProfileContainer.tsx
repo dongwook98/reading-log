@@ -3,9 +3,9 @@ import { useGetProfile } from '../hooks/useGetProfile';
 import ProfileCard from './ProfileCard';
 
 export default function ProfileContainer() {
-  const { session, userId } = useAuthStore((state) => state);
+  const { session } = useAuthStore((state) => state);
 
-  const { data } = useGetProfile(userId!); // protected Route에 통과하므로 userId는 반드시 존재
+  const { data } = useGetProfile();
 
   return (
     <ProfileCard

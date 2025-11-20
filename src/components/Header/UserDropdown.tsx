@@ -18,7 +18,7 @@ import {
   DropdownMenuTrigger,
 } from '../DropdownMenu';
 import Avatar from '../Avatar';
-import type { Profile } from '@/types/Profile';
+import type { Profile } from '@/features/profile/types';
 import { useUIStore } from '@/store/useUIStore';
 
 export default function UserDropdown({ profile }: { profile: Profile }) {
@@ -70,7 +70,7 @@ export default function UserDropdown({ profile }: { profile: Profile }) {
         <DropdownMenuItem className='flex gap-1 items-center cursor-pointer'>
           <NotepadTextIcon size={16} />
           <Link to='/my/reading-notes' className='w-full'>
-            게시글
+            독서 노트
           </Link>
         </DropdownMenuItem>
 

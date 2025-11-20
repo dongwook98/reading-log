@@ -2,19 +2,20 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/DropdownMenu';
-import { MoreHorizontalIcon, TrashIcon } from 'lucide-react';
-import type { UserBookStatus } from '../../types';
+import { EditIcon, MoreHorizontalIcon, TrashIcon } from 'lucide-react';
+import { useUpdateUserBookModal } from '../../store/useUpdateUserBookModal';
+import type { UserBook } from '../../types';
 
 type Props = {
-  onChangeStatus: (status: UserBookStatus) => void;
+  userBook: UserBook;
   onDelete: () => void;
 };
 
-export default function MoreMenu({ onChangeStatus, onDelete }: Props) {
+export default function MoreMenu({ userBook, onDelete }: Props) {
+  const { openModal } = useUpdateUserBookModal();
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger>
@@ -26,24 +27,11 @@ export default function MoreMenu({ onChangeStatus, onDelete }: Props) {
       >
         <DropdownMenuItem
           className='flex items-center gap-1'
-          onClick={() => onChangeStatus('wish')}
+          onClick={() => openModal(userBook)}
         >
-          읽고 싶은 책으로 옮기기
+          <EditIcon className='w-4 h-4' />
+          수정
         </DropdownMenuItem>
-        <DropdownMenuItem
-          className='flex items-center gap-1'
-          onClick={() => onChangeStatus('reading')}
-        >
-          읽는 중인 책으로 옮기기
-        </DropdownMenuItem>
-        <DropdownMenuItem
-          className='flex items-center gap-1'
-          onClick={() => onChangeStatus('finished')}
-        >
-          완독한 책으로 옮기기
-        </DropdownMenuItem>
-
-        <DropdownMenuSeparator />
         <DropdownMenuItem
           className='flex items-center gap-1'
           onClick={onDelete}

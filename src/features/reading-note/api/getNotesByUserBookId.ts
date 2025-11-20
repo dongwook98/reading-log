@@ -1,13 +1,16 @@
 import { supabase } from '@/lib/supabaseClient';
+import type { ReadingNote } from '../types';
 
-export const getNotes = async (isbn13: string) => {
+export async function getNotesByUserBookId(
+  userBookId: string
+): Promise<ReadingNote[]> {
   const { data, error } = await supabase
     .from('reading_notes')
     .select('*')
-    .eq('book_isbn13', isbn13)
+    .eq('user_book_id', userBookId)
     .order('created_at', { ascending: false });
 
   if (error) throw error;
 
   return data;
-};
+}

@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router';
-import logoUrl from '@/assets/logo.png';
+import { BookOpenIcon } from 'lucide-react';
 
 export default function HeaderLogo() {
   return (
@@ -8,10 +8,11 @@ export default function HeaderLogo() {
       end
       className='text-2xl font-bold text-primary-600 tracking-tight'
     >
-      <div className='flex items-center'>
-        <img src={logoUrl} alt='로고' className='w-28 h-14 object-cover' />
+      <div className='flex items-center gap-1'>
+        {/* <img src={logoUrl} alt='로고' className='w-28 h-14 object-cover' /> */}
+        <BookOpenIcon />
+        <h1>읽기록</h1>
       </div>
-      {/* <h1>읽기록</h1> */}
     </NavLink>
   );
 }

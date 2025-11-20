@@ -1,5 +1,5 @@
 import { supabase } from '@/lib/supabaseClient';
-import type { UserBookStatus } from '../types';
+import type { UserBook, UserBookStatus } from '../types';
 
 type Params = {
   userId: string;
@@ -7,7 +7,11 @@ type Params = {
 };
 
 export const getUserBooks = async ({ userId, status }: Params) => {
-  let query = supabase.from('user_books').select('*').eq('user_id', userId);
+  let query = supabase
+    .from('user_books')
+    .select('*')
+    .eq('user_id', userId)
+    .order('created_at', { ascending: false });
 
   if (status) {
     query = query.eq('status', status);
@@ -17,5 +21,5 @@ export const getUserBooks = async ({ userId, status }: Params) => {
 
   if (error) throw error;
 
-  return data;
+  return data as UserBook[];
 };

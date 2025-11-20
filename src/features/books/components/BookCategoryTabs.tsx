@@ -12,7 +12,7 @@ export default function BookCategoryTabs({
   onCategoryChange,
 }: Props) {
   return (
-    <div className='container flex gap-4 mb-4'>
+    <div className='flex gap-4 mb-4'>
       {Object.keys(categoryMap).map((key) => {
         const category = key as CategoryKey;
         const isSelected = selectedCategory === category;

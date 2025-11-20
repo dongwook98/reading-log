@@ -17,7 +17,7 @@ export default function BookDetailPage() {
 
   return (
     <div className='p-6'>
-      <div className='flex flex-col md:flex-row gap-6'>
+      <div className='flex flex-col gap-6'>
         {/* 책 이미지 */}
         <img
           src={data.cover}
@@ -29,8 +29,11 @@ export default function BookDetailPage() {
         <div className='flex-1 space-y-2'>
           <h1 className='text-2xl font-semibold'>{data.title}</h1>
           <p className='text-gray-600'>{data.author}</p>
-          <p className='text-gray-500'>{data.publisher}</p>
-          <p className='text-gray-400 text-sm'>{data.pubDate}</p>
+          <p className='text-gray-500'>출판사 - {data.publisher}</p>
+          <p className='text-gray-400 text-sm'>출간일 - {data.pubDate}</p>
+          <p className='text-gray-400 text-sm'>
+            전체 페이지 수 - {data.subInfo.itemPage}쪽
+          </p>
           <p className='mt-4 text-gray-700 leading-relaxed'>
             {data.description || '책 설명이 없습니다.'}
           </p>

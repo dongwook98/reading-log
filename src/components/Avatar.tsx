@@ -1,7 +1,7 @@
 export type AvatarSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 
 interface AvatarProps {
-  src?: string; // 아바타 이미지 URL
+  src?: string | null; // 아바타 이미지 URL
   alt?: string; // 이미지 설명
   size?: AvatarSize; // 크기
   rounded?: boolean; // 동그랗게 만들지 여부

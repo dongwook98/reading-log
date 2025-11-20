@@ -16,6 +16,7 @@ import MyPageLayout from '@/components/layout/MyPageLayout';
 import MyReadingNotesPage from './routes/MyReadingNotesPage';
 import BooksLayout from '@/components/layout/BooksLayout';
 import HomePageLayout from '@/components/layout/HomePageLayout';
+import ReadingNoteListByUserBookPage from './routes/ReadingNoteListByUserBookPage';
 
 export default function Router() {
   const location = useLocation();
@@ -45,6 +46,10 @@ export default function Router() {
             <Route path='dashboard' element={<MyDashBoardPage />} />
             <Route path='library' element={<MyLibraryPage />} />
             <Route path='reading-notes' element={<MyReadingNotesPage />} />
+            <Route
+              path='reading-notes/:userBookId'
+              element={<ReadingNoteListByUserBookPage />}
+            />
             <Route path='settings' element={<MySettingsPage />} />
           </Route>
         </Route>

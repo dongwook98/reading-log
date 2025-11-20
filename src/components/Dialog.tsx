@@ -1,4 +1,5 @@
 import { cn } from '@/lib/utils';
+import { XIcon } from 'lucide-react';
 
 interface DialogProps {
   open: boolean;
@@ -98,9 +99,9 @@ export const DialogClose: React.FC<DialogCloseProps> = ({
   return (
     <button
       onClick={onClick}
-      className='absolute top-3 right-3 text-gray-400 hover:text-gray-600'
+      className='absolute top-3 right-3 text-gray-400 hover:text-gray-600 cursor-pointer'
     >
-      {children || '✕'}
+      {children || <XIcon />}
     </button>
   );
 };

@@ -6,7 +6,7 @@ export default function RootLayout() {
   return (
     <>
       <Header />
-      <div className='flex-1 container mx-auto w-full flex flex-col items-center p-4 pt-0'>
+      <div className='flex-1 container'>
         <Outlet />
       </div>
       <Footer />

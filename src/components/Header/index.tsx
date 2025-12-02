@@ -17,8 +17,8 @@ export default function Header({ onClickToggleSideBarTriggerBtn }: Props) {
   console.log('🚀 ~ Header ~ location:', location);
 
   return (
-    <header className='sticky top-0 z-50 h-14 bg-white/80 backdrop-blur-sm border-b border-border'>
-      <nav className='container flex justify-between items-center'>
+    <header className='sticky top-0 z-50 h-14 shrink-0 bg-white/80 backdrop-blur-sm border-b border-border'>
+      <nav className='container h-full flex justify-between items-center'>
         <div className='flex items-center'>
           {isMyPage && (
             <Button
